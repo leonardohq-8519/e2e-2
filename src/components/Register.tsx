@@ -35,11 +35,7 @@ export const Register = () => {
 
       const userRes = await api.get<User>('/users/me');
       
-      if (userRes.data.role === 'PASSENGER') {
-        navigate('/passenger/dashboard');
-      } else if (userRes.data.role === 'DRIVER') {
-        navigate('/driver/dashboard');
-      }
+      navigate('/dashboard');
     } catch (err: any) {
       console.error('Error en el registro:', err);
       setError(err.response?.data?.error || 'Hubo un error al registrar el usuario. Intenta de nuevo.');

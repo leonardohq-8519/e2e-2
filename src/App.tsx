@@ -1,3 +1,4 @@
+import './App.css';
 import React, {useEffect, useState} from 'react';
 import api from './api';
 import type { User } from './types';
@@ -61,9 +62,9 @@ function App(){
   };
 
   return (
-    <div>
-      <nav style={{ width: '100%', padding: '1rem', background: '#1c1919', marginBottom: '1rem' }}>
-        <h2>Clon - Uber</h2>
+    <div className="app-layout">
+      <nav className="app-nav" style={{ width: '100%', padding: '1rem', background: '#1c1919', marginBottom: '1rem' }}>
+        <h2 style={{color : '#f0eeee'}}>Clon - Uber</h2>
         <div style={{ marginLeft: 'auto' }}>
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
@@ -82,12 +83,12 @@ function App(){
         </div>
       </nav>
 
-      <main style={{ padding: '1rem' }}>
+      <main className="app-content fade-in" style={{ padding: '1rem' }}>
         <Routes>
           <Route path="/" element={<Navigate to="/search" />} />
           
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login onLoginSuccess={fetchCurrentUser}/>} />
+          <Route path="/register" element={!user ? <Register /> : <Navigate to='/dashboard'/>} />
+          <Route path="/login" element={!user ? <Login onLoginSuccess={fetchCurrentUser}/> : <Navigate to='/dashboard'/>} />
           <Route path="/dashboard" element={user ? <DashboardRouter user={user} /> : <Navigate to="/login" />} />
           <Route path="/passenger/request" element={user && user.role === 'PASSENGER' ? <RequestTrip/> : <Navigate to="/login" />} />
           <Route path="/passenger/trip/:id" element={user && user.role === 'PASSENGER' ? <PassengerTripDetail/> : <Navigate to="/login" />} />

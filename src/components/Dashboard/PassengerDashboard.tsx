@@ -76,15 +76,6 @@ export const PassengerDashboard = () => {
           <h1 style={{ margin: 0, fontSize: '1.8rem' }}>Hola, {user?.firstName} {user?.lastName} 👋</h1>
           <p style={{ margin: '5px 0 0 0', color: '#666' }}>{user?.email}</p>
         </div>
-        <button 
-          onClick={() => {
-            localStorage.removeItem('token');
-            navigate('/login');
-          }}
-          style={{ padding: '6px 12px', backgroundColor: '#f44336', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
-        >
-          Cerrar Sesión
-        </button>
       </div>
 
       <button
