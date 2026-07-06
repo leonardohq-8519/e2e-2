@@ -20,11 +20,8 @@ export const Login = ({ onLoginSuccess }: { onLoginSuccess?: () => void }) => {
         onLoginSuccess();
     }
       
-      if (userRes.data.role === 'PASSENGER') {
-        navigate('/passenger/dashboard');
-      } else {
-        navigate('/driver/dashboard');
-      }
+    navigate('/dashboard');
+
     } catch (error) {
       console.error('Error de credenciales');
     }
